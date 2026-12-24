@@ -8,8 +8,8 @@
 Требования: gh CLI с доступом к репо asf-denis-system/kids-learning-pack
 
 Архитектура:
-  kids-learning-pack (Denis, Pack)  →  DS-principles-curriculum (DS-instrument)  →  Bot Child Training
-  Денис обновляет карточки → запускаем этот скрипт → kids_cells.json обновляется → бот видит новый контент
+  kids-learning-pack (card author, Pack)  →  DS-principles-curriculum (DS-instrument)  →  Bot Child Training
+  Автор карточек обновляет карточки → запускаем этот скрипт → kids_cells.json обновляется → бот видит новый контент
 """
 
 import base64
@@ -21,7 +21,7 @@ from pathlib import Path
 REPO = "asf-denis-system/kids-learning-pack"
 OUTPUT_DIR = Path(__file__).parent.parent / "data" / "curriculum"
 
-# Z-принципы: id → meta (из 01-domain-contract/01B-distinctions.md Дениса)
+# Z-принципы: id → meta (из 01-domain-contract/01B-distinctions.md автора карточек)
 Z_PRINCIPLES = {
     "Z0": {
         "name": "Инварианты",
@@ -392,7 +392,7 @@ def validate(result: dict) -> bool:
         for e in errors:
             print(f"  ❌ {e}")
         print(f"\nВалидация: FAILED ({len(errors)} ошибок, {len(warnings)} предупреждений)")
-        print("Совет: проверьте что Denis не переименовал секции в карточках.")
+        print("Совет: проверьте, что автор карточек не переименовал секции в карточках.")
         return False
     else:
         print(f"  ✅ Все {len(result)} принципов прошли валидацию ({len(warnings)} предупреждений)")
